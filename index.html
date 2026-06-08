@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>شركة أشكال للمقاولات العامة والاستثمار العقاري | ASHKAL</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --gold-dark: #C49A2B;
+      --gold-light: #D4AF37;
+      --gold-bright: #E8C547;
+      --white: #FFFFFF;
+      --black: #000000;
+      --beige: #F5E6C8;
+      --beige-light: #FBF3E3;
+      --gray-dark: #1a1a1a;
+      --gray: #333333;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+      --shadow-gold: 0 10px 40px rgba(196,154,43,0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--beige);
+      color: var(--black);
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== شريط التنقل ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--gold-dark);
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.98);
+      box-shadow: 0 4px 30px rgba(196, 154, 43, 0.3);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 75px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-bright));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--black);
+      transition: var(--transition);
+      box-shadow: var(--shadow-gold);
+      position: relative;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+
+    .logo-icon::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      color: var(--white);
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 0.4rem 0;
+      transition: var(--transition);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-dark);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links a:hover::before {
+      width: 100%;
+      left: 0;
+      right: auto;
+    }
+
+    .nav-cta {
+      background: var(--gold-dark);
+      color: var(--black) !important;
+      padding: 0.6rem 1.5rem !important;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: var(--transition) !important;
+      box-shadow: 0 4px 15px rgba(196,154,43,0.4);
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-bright) !important;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      z-index: 1001;
+      padding: 5px;
+    }
+
+    .hamburger span {
+      width: 26px;
+      height: 2.5px;
+      background: var(--gold-dark);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ========== الأقسام العامة ========== */
+    section {
+      padding: 6rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--black);
+      margin-bottom: 0.8rem;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -1px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      right: 0;
+      width: 80px;
+      height: 4px;
+      background: var(--gold-dark);
+      border-radius: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 1.15rem;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+      max-width: 550px;
+    }
+
+    /* ========== القسم الرئيسي ========== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #0d0d0d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 75px;
+    }
+
+    .hero-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--gold-dark);
+      border-radius: 50%;
+      animation: float 6s infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.5); }
+    }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 0 1rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(196,154,43,0.15);
+      border: 1px solid var(--gold-dark);
+      color: var(--gold-light);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(196,154,43,0.4); }
+      50% { box-shadow: 0 0 0 15px rgba(196,154,43,0); }
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .hero-title .gold {
+      color: var(--gold-dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-company {
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #ccc;
+      margin-bottom: 1.2rem;
+      letter-spacing: 2px;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: #aaa;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      letter-spacing: 0.5px;
+      font-family: 'Tajawal', sans-serif;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--gold-dark);
+      color: var(--black);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-bright);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--gold-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-dark);
+      color: var(--black);
+      transform: translateY(-3px);
+    }
+
+    /* ========== من نحن ========== */
+    .about {
+      background: var(--beige);
+    }
+
+    .about-content {
+      max-width: 800px;
+    }
+
+    .about-text {
+      font-size: 1.15rem;
+      color: var(--gray-dark);
+      line-height: 2;
+    }
+
+    /* ========== خدماتنا ========== */
+    .services {
+      background: var(--white);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--beige-light);
+      padding: 2.5rem 1.8rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--gold-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.2rem;
+      color: var(--white);
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    /* ========== هدفنا ========== */
+    .goals {
+      background: var(--beige);
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .goal-card {
+      background: var(--white);
+      padding: 2.5rem 1.8rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .goal-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .goal-icon {
+      width: 75px;
+      height: 75px;
+      background: var(--gold-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-size: 2rem;
+      color: var(--white);
+    }
+
+    .goal-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ========== أعمالنا - نظام slider ========== */
+    .works {
+      background: var(--white);
+    }
+
+    .slider-container {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 16 / 10;
+      background: #f0e6d3;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.5s ease;
+      height: 100%;
+    }
+
+    .slider-wrapper img {
+      min-width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.7);
+      color: var(--white);
+      border: 2px solid var(--gold-dark);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: var(--transition);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-btn:hover {
+      background: var(--gold-dark);
+      color: var(--black);
+    }
+
+    .slider-btn.prev {
+      right: 15px;
+    }
+
+    .slider-btn.next {
+      left: 15px;
+    }
+
+    .slider-counter {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.8);
+      color: var(--gold-light);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .slider-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ccc;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .slider-dot.active {
+      background: var(--gold-dark);
+      width: 30px;
+      border-radius: 10px;
+    }
+
+    /* ========== فيديوهات ========== */
+    .videos {
+      background: var(--beige);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .video-item {
+      background: var(--black);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-item iframe,
+    .video-item video {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ========== تواصل ========== */
+    .contact {
+      background: var(--white);
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: var(--beige-light);
+      padding: 1.8rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+      border: 2px solid transparent;
+    }
+
+    .contact-card:hover {
+      border-color: var(--gold-dark);
+      transform: translateX(-8px);
+    }
+
+    .contact-icon {
+      width: 55px;
+      height: 55px;
+      min-width: 55px;
+      background: var(--gold-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+
+    .location-box {
+      background: var(--beige-light);
+      padding: 1.8rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      border-right: 4px solid var(--gold-dark);
+      margin-top: 1.5rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icon-link {
+      width: 48px;
+      height: 48px;
+      background: var(--beige-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--gold-dark);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .social-icon-link:hover {
+      background: var(--gold-dark);
+      color: var(--white);
+    }
+
+    .maps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+      background: var(--gold-dark);
+      color: var(--black);
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .maps-link:hover {
+      background: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* ========== فوتر ========== */
+    .footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 2.5rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+    }
+
+    /* ========== تحسينات الجوال ========== */
+    @media (max-width: 968px) {
+      .services-grid,
+      .goals-grid,
+      .videos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-title {
+        font-size: 3.2rem;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 350px;
+        height: 100vh;
+        background: rgba(0,0,0,0.98);
+        flex-direction: column;
+        padding: 100px 1.5rem 1.5rem;
+        gap: 1.5rem;
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid,
+      .goals-grid,
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .slider-container {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ منطقة التعديلات ═══════════════ -->
+  <script>
+    /*
+     * ╔══════════════════════════════════════════════╗
+     * ║           منطقة التعديلات الرئيسية          ║
+     * ╚══════════════════════════════════════════════╝
+     * عدل القيم التالية حسب احتياجك
+     */
+
+    // ========== الشعار ==========
+    var LOGO_IMAGE_URL = 'lo2.jpeg';  // ضع رابط صورتك هنا
+    var LOGO_TEXT_AR = 'شركة أشكال';
+    var LOGO_TEXT_EN = 'ASHKAL';
+
+    // ========== الصور ==========
+    var IMAGES = [
+      'ig1.jpeg', 'ig2.jpeg', 'ig3.jpeg', 'ig4.jpeg', 'ig5.jpeg',
+      'ig6.jpeg', 'ig7.jpeg', 'ig8.jpeg', 'ig9.jpeg', 'ig10.jpeg',
+      'ig11.jpeg', 'ig12.jpeg', 'ig13.jpeg', 'ig14.jpeg', 'ig15.jpeg',
+      'ig16.jpeg', 'ig17.jpeg', 'ig18.jpeg', 'ig19.jpeg', 'ig20.jpeg',
+      'ig21.jpeg', 'ig22.jpeg', 'ig23.jpeg', 'ig24.jpeg', 'ig25.jpeg',
+      'ig26.jpeg', 'ig27.jpeg', 'ig28.jpeg', 'ig29.jpeg', 'ig30.jpeg',
+      'ig31.jpeg', 'ig32.jpeg', 'ig33.jpeg', 'ig34.jpeg', 'ig35.jpeg',
+      'ig36.jpeg', 'ig37.jpeg', 'ig38.jpeg', 'ig39.jpeg', 'ig40.jpeg',
+      'ig41.jpeg', 'ig42.jpeg', 'ig43.jpeg', 'ig44.jpeg', 'ig45.jpeg',
+      'ig46.jpeg', 'ig47.jpeg', 'ig48.jpeg', 'ig49.jpeg', 'ig50.jpeg',
+      'ig51.jpeg', 'ig52.jpeg', 'ig53.jpeg', 'ig54.jpeg', 'ig55.jpeg'
+    ];
+
+    // ========== الفيديوهات ==========
+    var VIDEOS = [
+      'vo1.mp4',
+      'vo2.mp4',
+      'vo3.mp4'
+    ];
+
+    // ========== معلومات الاتصال ==========
+    var WHATSAPP_NUMBER = '944112711';
+    var PHONE_NUMBER_1 = '0921620000';
+    var PHONE_NUMBER_2 = '0915599222';
+    var EMAIL_ADDRESS = 'info@ashkal.ly';
+    var FACEBOOK_URL = 'https://www.facebook.com/share/17TGkY3Gvj/';
+    var LOCATION_TEXT = 'طرابلس - شارع الظل';
+    var GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/wJgiwG6QiHeVofiaA';
+  </script>
+
+  <!-- شريط التنقل -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo-container" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">
+        <div class="logo-icon" id="logoIcon">
+          <span id="logoTextFallback">أ</span>
+          <img id="logoImage" src="" alt="شعار" style="display:none;">
+        </div>
+        <div class="logo-text">
+          <span class="logo-main" id="logoMain">أشكال</span>
+          <span class="logo-sub" id="logoSub">ASHKAL</span>
+        </div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#goals">هدفنا</a></li>
+        <li><a href="#works">أعمالنا</a></li>
+        <li><a href="#videos">فيديوهات</a></li>
+        <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero" id="home">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i> مقاولات • استشارات هندسية • تصاميم هندسية
+      </div>
+      <h1 class="hero-title">شركة <span class="gold">أشكال</span></h1>
+      <p class="hero-company">للمقاولات العامة والاستثمار العقاري</p>
+      <p class="hero-description">
+        نقدم خدمات متكاملة في عالم المقاولات والاستشارات الهندسية والتصاميم المعمارية. نبني المستقبل برؤية عصرية وجودة لا تُضاهى.
+      </p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-primary"><i class="fas fa-tools"></i> خدماتنا</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-phone-alt"></i> تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- من نحن -->
+  <section class="about" id="about">
+    <div class="section-container">
+      <div class="about-content" data-aos="fade-up">
+        <h2 class="section-title">من نحن</h2>
+        <p class="section-subtitle">قصة نجاح بدأت برؤية طموحة وإرادة لا تلين</p>
+        <div class="about-text">
+          <p>شركة <strong>أشكال للمقاولات العامة والاستثمار العقاري</strong> هي إحدى الشركات الرائدة في مجال التشييد والبناء والتطوير العقاري. تأسست الشركة على مبادئ راسخة من الجودة والإبداع والالتزام.</p>
+          <p>نفخر بتقديم خدمات متكاملة تشمل <strong>المقاولات العامة، الاستشارات الهندسية، والتصاميم الهندسية</strong> بأعلى معايير الاحترافية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- خدماتنا -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div style="text-align:center; margin-bottom:2.5rem;" data-aos="fade-up">
+        <h2 class="section-title">خدماتنا</h2>
+        <p class="section-subtitle" style="margin:1rem auto 0;">حلول متكاملة تجمع بين الخبرة والإبداع</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+          <h3>مقاولات</h3>
+          <p>نقدم خدمات المقاولات العامة بجودة عالية والتزام تام بالمواصفات والمعايير الهندسية.</p>
+        </div>
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+          <h3>استشارات هندسية</h3>
+          <p>نوفر استشارات هندسية شاملة تغطي جميع مراحل المشروع من التخطيط إلى التنفيذ.</p>
+        </div>
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+          <h3>تصاميم هندسية</h3>
+          <p>نبتكر تصاميم معمارية وإنشائية فريدة تجمع بين الجمال والوظيفية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- هدفنا -->
+  <section class="goals" id="goals">
+    <div class="section-container">
+      <div style="text-align:center; margin-bottom:2.5rem;" data-aos="fade-up">
+        <h2 class="section-title">هدفنا</h2>
+        <p class="section-subtitle" style="margin:1rem auto 0;">رؤيتنا ورسالتنا التي توجه كل خطواتنا</p>
+      </div>
+      <div class="goals-grid">
+        <div class="goal-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="goal-icon"><i class="fas fa-eye"></i></div>
+          <h3>رؤيتنا</h3>
+          <p>أن نكون الشركة الرائدة في مجال المقاولات والاستشارات الهندسية على المستوى الإقليمي.</p>
+        </div>
+        <div class="goal-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="goal-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>رسالتنا</h3>
+          <p>تقديم خدمات متكاملة تجمع بين الجودة والابتكار وفق أعلى معايير السلامة.</p>
+        </div>
+        <div class="goal-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="goal-icon"><i class="fas fa-gem"></i></div>
+          <h3>قيمنا</h3>
+          <p>الإتقان، النزاهة، الابتكار، والالتزام بالمواعيد في كل مشروع.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- أعمالنا - نظام slider -->
+  <section class="works" id="works">
+    <div class="section-container">
+      <div data-aos="fade-up">
+        <h2 class="section-title">أعمالنا</h2>
+        <p class="section-subtitle">معرض من المشاريع التي نفخر بها</p>
+      </div>
+
+      <div class="slider-container" data-aos="fade-up">
+        <div class="slider-wrapper" id="sliderWrapper"></div>
+        <button class="slider-btn prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-right"></i></button>
+        <button class="slider-btn next" onclick="changeSlide(1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="slider-counter" id="sliderCounter">1 / 55</div>
+      </div>
+
+      <div class="slider-dots" id="sliderDots" data-aos="fade-up"></div>
+    </div>
+  </section>
+
+  <!-- فيديوهات -->
+  <section class="videos" id="videos">
+    <div class="section-container">
+      <div data-aos="fade-up">
+        <h2 class="section-title">فيديوهات</h2>
+        <p class="section-subtitle">مشاهد من أبرز إنجازاتنا</p>
+      </div>
+      <div class="videos-grid" id="videosGrid" data-aos="fade-up"></div>
+    </div>
+  </section>
+
+  <!-- تواصل معنا -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div data-aos="fade-up" style="margin-bottom: 2.5rem;">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p class="section-subtitle">نحن على بعد نقرة واحدة منك</p>
+      </div>
+
+      <div class="contact-cards" data-aos="fade-up" id="contactCards"></div>
+
+      <div class="location-box" data-aos="fade-up" id="locationBox"></div>
+
+      <div class="social-icons" data-aos="fade-up" id="socialIcons"></div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer class="footer">
+    <div class="footer-logo" id="footerLogo">أشكال</div>
+    <p class="footer-text">شركة أشكال للمقاولات العامة والاستثمار العقاري - مقاولات • استشارات هندسية • تصاميم هندسية</p>
+    <div class="footer-bottom">
+      <p>© 2025 جميع الحقوق محفوظة لشركة أشكال | ASHKAL General Contracting & Real Estate Investment</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // ========== تطبيق الشعار مع تحسين حجم الصورة ==========
+    (function applyLogo() {
+      var logoImg = document.getElementById('logoImage');
+      var logoFallback = document.getElementById('logoTextFallback');
+      var logoMain = document.getElementById('logoMain');
+      var logoSub = document.getElementById('logoSub');
+      var footerLogo = document.getElementById('footerLogo');
+      
+      logoMain.textContent = LOGO_TEXT_AR;
+      logoSub.textContent = LOGO_TEXT_EN;
+      footerLogo.textContent = LOGO_TEXT_AR;
+      
+      if (LOGO_IMAGE_URL && LOGO_IMAGE_URL.trim() !== '') {
+        logoImg.src = LOGO_IMAGE_URL;
+        logoImg.style.display = 'block';
+        logoFallback.style.display = 'none';
+        
+        /* ★★★ تعديل حجم الصورة ليتناسب مع الإطار ★★★ */
+        logoImg.style.width = '100%';
+        logoImg.style.height = '100%';
+        logoImg.style.objectFit = 'contain';   // يحافظ على شكل الشعار
+        logoImg.style.transform = 'scale(1.15)'; // تكبير 15%
+        logoImg.style.transition = 'transform 0.3s ease';
+        /* ★★★ نهاية التعديل ★★★ */
+        
+      } else {
+        logoImg.style.display = 'none';
+        logoFallback.style.display = 'flex';
+        logoFallback.textContent = LOGO_TEXT_AR.charAt(0);
+      }
+    })();
+
+    // السلايدر
+    var validImages = IMAGES.filter(function(url) { return url && url.trim() !== ''; });
+    var totalImages = validImages.length;
+    var currentSlide = 0;
+    var sliderWrapper = document.getElementById('sliderWrapper');
+    var sliderCounter = document.getElementById('sliderCounter');
+    var sliderDots = document.getElementById('sliderDots');
+
+    function buildSlider() {
+      sliderWrapper.innerHTML = '';
+      sliderDots.innerHTML = '';
+      if (totalImages === 0) {
+        sliderWrapper.innerHTML = '<div style="min-width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#f0e6d3; color:#999; font-size:1.2rem;"><i class="fas fa-image" style="font-size:4rem; opacity:0.3;"></i></div>';
+        sliderCounter.textContent = '0 / 0';
+        return;
+      }
+      validImages.forEach(function(src, index) {
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = 'صورة ' + (index + 1);
+        img.loading = 'lazy';
+        sliderWrapper.appendChild(img);
+        var dot = document.createElement('span');
+        dot.classList.add('slider-dot');
+        if (index === 0) dot.classList.add('active');
+        dot.onclick = function() { goToSlide(index); };
+        sliderDots.appendChild(dot);
+      });
+      updateSlider();
+    }
+    
+    function updateSlider() {
+      sliderWrapper.style.transform = 'translateX(' + (currentSlide * 100) + '%)';
+      sliderCounter.textContent = (currentSlide + 1) + ' / ' + totalImages;
+      var dots = sliderDots.querySelectorAll('.slider-dot');
+      dots.forEach(function(dot, i) { dot.classList.toggle('active', i === currentSlide); });
+    }
+    
+    window.changeSlide = function(direction) {
+      if (totalImages === 0) return;
+      currentSlide = (currentSlide + direction + totalImages) % totalImages;
+      updateSlider();
+    };
+    
+    function goToSlide(index) { currentSlide = index; updateSlider(); }
+    buildSlider();
+
+    // فيديوهات
+    var videosGrid = document.getElementById('videosGrid');
+    var validVideos = VIDEOS.filter(function(url) { return url && url.trim() !== ''; });
+    
+    function buildVideos() {
+      videosGrid.innerHTML = '';
+      if (validVideos.length === 0) {
+        videosGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#999;"><i class="fas fa-video" style="font-size:3rem; opacity:0.3; display:block; margin-bottom:1rem;"></i>لا توجد فيديوهات مضافة بعد</div>';
+        return;
+      }
+      validVideos.forEach(function(url) {
+        var div = document.createElement('div');
+        div.classList.add('video-item');
+        if (url.includes('youtube.com') || url.includes('youtu.be') || url.includes('embed')) {
+          div.innerHTML = '<iframe src="' + url + '" allowfullscreen loading="lazy"></iframe>';
+        } else {
+          div.innerHTML = '<video controls src="' + url + '"></video>';
+        }
+        videosGrid.appendChild(div);
+      });
+    }
+    buildVideos();
+
+    // بناء معلومات الاتصال
+    function buildContact() {
+      var contactCards = document.getElementById('contactCards');
+      var locationBox = document.getElementById('locationBox');
+      var socialIcons = document.getElementById('socialIcons');
+
+      contactCards.innerHTML = `
+        <a href="https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}" target="_blank" class="contact-card">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-details"><h4>واتساب</h4><p>${WHATSAPP_NUMBER}</p></div>
+          <i class="fas fa-arrow-left" style="margin-right:auto;color:var(--gold-dark);"></i>
+        </a>
+        <a href="tel:${PHONE_NUMBER_1}" class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="contact-details"><h4>اتصال هاتفي</h4><p>${PHONE_NUMBER_1}</p><p style="font-size:0.85rem;">${PHONE_NUMBER_2}</p></div>
+          <i class="fas fa-arrow-left" style="margin-right:auto;color:var(--gold-dark);"></i>
+        </a>
+        <a href="mailto:${EMAIL_ADDRESS}" class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-details"><h4>البريد الإلكتروني</h4><p>${EMAIL_ADDRESS}</p></div>
+          <i class="fas fa-arrow-left" style="margin-right:auto;color:var(--gold-dark);"></i>
+        </a>
+        <a href="${FACEBOOK_URL === '#' ? '#' : FACEBOOK_URL}" target="_blank" class="contact-card">
+          <div class="contact-icon"><i class="fab fa-facebook-f"></i></div>
+          <div class="contact-details"><h4>فيسبوك</h4><p>تابع صفحتنا الرسمية</p></div>
+          <i class="fas fa-arrow-left" style="margin-right:auto;color:var(--gold-dark);"></i>
+        </a>
+      `;
+
+      let mapsButton = '';
+      if (GOOGLE_MAPS_URL && GOOGLE_MAPS_URL.trim() !== '' && GOOGLE_MAPS_URL !== '#') {
+        mapsButton = `<button class="maps-link" onclick="window.open('${GOOGLE_MAPS_URL}', '_blank')"><i class="fas fa-map-marked-alt"></i> افتح في خرائط قوقل</button>`;
+      }
+      
+      locationBox.innerHTML = `
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-details">
+          <h4>موقع الشركة</h4>
+          <p>${LOCATION_TEXT}</p>
+          ${mapsButton}
+        </div>
+      `;
+
+      socialIcons.innerHTML = `
+        <a href="https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}" target="_blank" class="social-icon-link" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+        <a href="${FACEBOOK_URL === '#' ? '#' : FACEBOOK_URL}" target="_blank" class="social-icon-link" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+      `;
+    }
+    buildContact();
+
+    AOS.init({ duration: 700, once: true, offset: 30, easing: 'ease-out-cubic' });
+
+    function createParticles() {
+      var container = document.getElementById('particles');
+      if (!container) return;
+      for (var i = 0; i < 25; i++) {
+        var p = document.createElement('div');
+        p.classList.add('particle');
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 6 + 's';
+        p.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        container.appendChild(p);
+      }
+    }
+    createParticles();
+
+    var hamburger = document.getElementById('hamburger');
+    var navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        var target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
